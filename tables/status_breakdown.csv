@@ -1,0 +1,5 @@
+status,count,percentage
+ok,900,100.0
+parse_error,0,0.0
+refusal,0,0.0
+api_error,0,0.0

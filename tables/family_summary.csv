@@ -1,0 +1,6 @@
+family,num_models,total_tasks,correct,accuracy_pct,avg_per_model_accuracy
+Anthropic,10,300,135,45.0,45.0
+Google,8,240,102,42.5,42.5
+OpenAI,6,180,80,44.4,44.4
+Qwen,2,60,31,51.7,51.7
+xAI,4,120,73,60.8,60.8

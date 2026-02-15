@@ -1,0 +1,3 @@
+task_type,count,correct,accuracy_pct
+same_season_decoys,567,243,42.9
+has_cross_season_decoy,333,178,53.5
