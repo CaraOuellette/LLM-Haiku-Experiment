@@ -1,0 +1,10 @@
+# Core dependencies for running the experiment
+requests>=2.28
+python-dotenv>=1.0
+
+# Analysis and report generation
+matplotlib>=3.9
+scipy>=1.10
+
+# Optional: used by some generation scripts
+openai>=1.0

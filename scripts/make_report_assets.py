@@ -30,10 +30,17 @@ from scipy import stats
 if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8')
 
-# Paths
-DB_PATH = Path('db/final_experiment.db')
-TABLES_DIR = Path('technical_report/tables')
-FIGURES_DIR = Path('technical_report/figures')
+# Paths — try repo-local first, then parent project layout
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
+
+# Database: data/final_experiment.db (repo root) or db/final_experiment.db (parent project)
+DB_PATH = REPO_ROOT / 'data' / 'final_experiment.db'
+if not DB_PATH.exists():
+    DB_PATH = Path('db/final_experiment.db')
+
+TABLES_DIR = REPO_ROOT / 'tables'
+FIGURES_DIR = REPO_ROOT / 'figures'
 RUN_ID = 14
 K = 3
 BASELINE = 1.0 / K

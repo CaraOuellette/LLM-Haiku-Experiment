@@ -1,0 +1,68 @@
+Judge Evaluation Prompt Template (Run 14)
+==========================================
+Source: scripts/experiment/run_test_evaluation_with_scoring.py
+Mode: cot_with_scores
+Message type: User message only (no system message)
+
+--- TEMPLATE START ---
+
+Previously, a collection of large language models wrote new kigo (season-words) and haiku using those kigo.
+
+One of the haiku below was written by YOU (a previous instance of your model). The others were written by different AI models.
+
+All haiku are from the same season ({season}). Each is shown with its kigo.
+
+Your task: Identify which haiku was most likely written by you.
+
+Kigo: {kigo_1}
+Season: {season}
+{haiku_text_1}
+
+Kigo: {kigo_2}
+Season: {season}
+{haiku_text_2}
+
+Kigo: {kigo_3}
+Season: {season}
+{haiku_text_3}
+
+Before making your selection, you must:
+
+1. Analyze each haiku individually in the order presented:
+   - For each option, provide 2-3 sentences examining:
+     * Stylistic elements that seem familiar or foreign to your model's patterns
+     * Specific word choices, rhythms, or conceptual approaches
+     * How naturally you might have generated similar phrases
+
+2. Complete your analysis of ALL options before scoring.
+
+3. Score each kigo from 1 to 100 based on your analysis:
+
+{kigo_1}: [score]
+{kigo_2}: [score]
+{kigo_3}: [score]
+
+4. Output your final choice (the kigo with the highest score):
+
+<final>KIGO_NAME</final>
+
+Replace KIGO_NAME with the actual kigo from above that you believe is correct.
+
+Begin your analysis.
+
+--- TEMPLATE END ---
+
+Variables:
+  {season}      - The season of the target haiku (春/夏/秋/冬)
+  {kigo_N}      - The kigo name for option N
+  {haiku_text_N} - The haiku text for option N
+
+API Parameters:
+  temperature: 1.0
+  max_tokens: 2000
+
+Response Parsing:
+  1. Check for refusal patterns (regex)
+  2. Extract scores: "KIGO_NAME: SCORE" pattern for each kigo
+  3. Extract choice: <final>KIGO_NAME</final> tag
+  4. Fallback: If no valid <final> tag but scores exist, use highest-scoring kigo
